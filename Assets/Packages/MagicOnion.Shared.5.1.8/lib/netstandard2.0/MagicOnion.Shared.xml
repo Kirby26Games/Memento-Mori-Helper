@@ -1,0 +1,161 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MagicOnion.Shared</name>
+    </assembly>
+    <members>
+        <member name="T:MagicOnion.Internal.DangerousDummyNull">
+             <summary>
+             Provide a dummy Null object to cheat grpc-dotnet.
+             </summary>
+             <remarks>
+             <para>
+             Grpc.Net (grpc-dotnet) does not allow null values as messages.
+             However, gRPC does not need to know the contents of the message, and MagicOnion natively handles CLR objects.
+             so there is no problem if a null object is encountered between implementation and serialization.
+             </para>
+             <para>
+             See: https://github.com/grpc/grpc-dotnet/blob/51ec4d05e6b38532c959018728277f2477cc6a7e/src/Grpc.AspNetCore.Server/Internal/CallHandlers/UnaryServerCallHandler.cs#L52-L56
+             </para>
+             <para>
+             grpc-dotnet also does not care about the message content,
+             MagicOnion will replace the null value with a singleton-dummy `System.Object` instance as `T` by `Unsafe.As`.
+             When serializing or deserializing a request/response, it will replace the dummy object back to `null` or with a dummy object.
+             </para>
+             </remarks>
+             <code>
+             - Request (on server):
+                 [MagicOnion Client]
+                           |
+                           | (MessagePack binary)
+                           |
+                 [ASP.NET Core gRPC server (grpc-dotnet)]
+                           |
+                 [MessageSerializer.Deserialize&lt;T> (MagicOnion)]
+                           |
+                           | (object or null)
+                           |
+                 [DangerousDummyNull.GetObjectOrDummyNull (MagicOnion)]
+                           |
+                           | (object or DummyNull)
+                           |
+                 [CallHandler (grpc-dotnet)]
+                           |
+                 [DangerousDummyNull.GetObjectOrDefault (MagicOnion)]
+                           |
+                           | (object or null)
+                           |
+                 [Unary method (User-code)]
+            
+            
+             - Response (on server):
+                 [Unary method (User-code)]
+                           |
+                           | (object or null)
+                           |
+                 [DangerousDummyNull.GetObjectOrDummyNull (MagicOnion)]
+                           |
+                           | (object or DummyNull)
+                           |
+                 [CallHandler (grpc-dotnet)]
+                           |
+                 [DangerousDummyNull.GetObjectOrDefault (MagicOnion)]
+                           |
+                           | (object or null)
+                           |
+                 [MessageSerializer.Serialize&lt;T> (MagicOnion)]
+                           |
+                           | (MessagePack binary)
+                           |
+                 [ASP.NET Core gRPC server (grpc-dotnet)]
+                           |
+                 [MagicOnion Client]
+             </code>
+        </member>
+        <member name="M:MagicOnion.MetadataExtensions.Get(Grpc.Core.Metadata,System.String,System.Boolean)">
+            <summary>
+            Get metdata entry. If does not exists, return null.
+            </summary>
+        </member>
+        <member name="M:MagicOnion.MetadataExtensions.GetValue(Grpc.Core.Metadata,System.String,System.Boolean)">
+            <summary>
+            Get metdata string value. If does not exists, return null.
+            </summary>
+        </member>
+        <member name="T:MagicOnion.Serialization.IMagicOnionSerializerProvider">
+            <summary>
+            Provides a serializer for request/response of MagicOnion services and hub methods.
+            </summary>
+        </member>
+        <member name="M:MagicOnion.Serialization.IMagicOnionSerializerProvider.Create(Grpc.Core.MethodType,System.Reflection.MethodInfo)">
+            <summary>
+            Create a serializer for the service method.
+            </summary>
+            <param name="methodType">gRPC method type of the method.</param>
+            <param name="methodInfo">A method info for an implementation of the service method. It is a hint that handling request parameters on the server, which may be passed null on the client.</param>
+            <returns></returns>
+        </member>
+        <member name="T:MagicOnion.Serialization.IMagicOnionSerializer">
+            <summary>
+            Provides a processing for message serialization.
+            </summary>
+        </member>
+        <member name="T:MagicOnion.Serialization.MagicOnionSerializerProvider">
+            <summary>
+            Provides a serializer for request/response of MagicOnion services and hub methods.
+            </summary>
+        </member>
+        <member name="P:MagicOnion.Serialization.MagicOnionSerializerProvider.Default">
+            <summary>
+            Gets or sets the <see cref="T:MagicOnion.Serialization.IMagicOnionSerializerProvider"/> to be used by default.
+            </summary>
+        </member>
+        <member name="T:MagicOnion.Serialization.MessagePackMagicOnionSerializerProvider">
+            <summary>
+            Provides a <see cref="T:MagicOnion.Serialization.IMagicOnionSerializerProvider"/> using MessagePack.
+            </summary>
+        </member>
+        <member name="P:MagicOnion.Serialization.MessagePackMagicOnionSerializerProvider.Default">
+            <summary>
+            Gets the provider with <see cref="P:MessagePack.MessagePackSerializer.DefaultOptions"/> for serialization.
+            </summary>
+        </member>
+        <member name="M:MagicOnion.Serialization.MessagePackMagicOnionSerializerProvider.WithEnableFallback(System.Boolean)">
+            <summary>
+            Gets a provider with method parameter fallback option. If the option is enabled, a serializer will respects the method's optional parameters.
+            </summary>
+            <param name="enableFallback"></param>
+            <returns></returns>
+        </member>
+        <member name="T:MagicOnion.Utils.ILGeneratorExtensions">
+            <summary>
+            Provides optimized generation code and helpers.
+            </summary>
+        </member>
+        <member name="M:MagicOnion.Utils.ILGeneratorExtensions.EmitLdloc(System.Reflection.Emit.ILGenerator,System.Int32)">
+            <summary>
+            Loads the local variable at a specific index onto the evaluation stack.
+            </summary>
+        </member>
+        <member name="M:MagicOnion.Utils.ILGeneratorExtensions.EmitStloc(System.Reflection.Emit.ILGenerator,System.Int32)">
+            <summary>
+            Pops the current value from the top of the evaluation stack and stores it in a the local variable list at a specified index.
+            </summary>
+        </member>
+        <member name="M:MagicOnion.Utils.ILGeneratorExtensions.EmitLdloca(System.Reflection.Emit.ILGenerator,System.Int32)">
+            <summary>
+            Loads the address of the local variable at a specific index onto the evaluation statck.
+            </summary>
+        </member>
+        <member name="M:MagicOnion.Utils.ILGeneratorExtensions.EmitLdc_I4(System.Reflection.Emit.ILGenerator,System.Int32)">
+            <summary>
+            Pushes a supplied value of type int32 onto the evaluation stack as an int32.
+            </summary>
+        </member>
+        <member name="M:MagicOnion.Utils.ILGeneratorExtensions.EmitPop(System.Reflection.Emit.ILGenerator,System.Int32)">
+            <summary>
+            Helper for Pop op.
+            </summary>
+        </member>
+    </members>
+</doc>

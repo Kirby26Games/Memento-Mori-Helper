@@ -1,0 +1,33 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Runtime.CompilerServices;
+using MementoMori.Ortega.Share.Data.DtoInfo;
+using MementoMori.Ortega.Share.Data.Item;
+using MessagePack;
+
+namespace MementoMori.Ortega.Share.Data.GuildRaid
+{
+	[MessagePackObject(true)]
+	public class GuildRaidWorldRewardInfo
+	{
+		public List<UserItem> DropDiamondLotteryItemList{ get; set; }
+
+		public GuildRaidBossInfo GuildRaidBossInfo{ get; set; }
+
+		public GuildRaidDtoInfo GuildRaidDtoInfo{ get; set; }
+
+		public List<GuildRaidUserRankingInfo> GuildRaidUserRankingInfos{ get; set; }
+		public bool IsOpen { get; set; }
+
+		public List<UserItem> ObtainableEquipmentList{ get; set; }
+
+		public UserGuildRaidDtoInfo UserGuildRaidDtoInfo{ get; set; }
+
+		public UserGuildRaidPreviousDtoInfo UserGuildRaidPreviousDtoInfo{ get; set; }
+	}
+}

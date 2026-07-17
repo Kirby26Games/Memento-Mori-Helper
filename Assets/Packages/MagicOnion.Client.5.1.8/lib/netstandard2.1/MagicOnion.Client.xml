@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MagicOnion.Client</name>
+    </assembly>
+    <members>
+        <member name="M:MagicOnion.Client.DynamicClient.ServiceClientDefinition.GetRequestTypeFromMethod(System.Reflection.MethodInfo)">
+            <summary>
+            Gets the type of wrapped request parameters from the method parameters.
+            </summary>
+            <param name="methodInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:MagicOnion.Client.IMagicOnionAwareGrpcChannel.ManageStreamingHubClient(System.Type,MagicOnion.IStreamingHubMarker,System.Func{System.Threading.Tasks.Task},System.Threading.Tasks.Task)">
+            <summary>
+            Register the StreamingHub under the management of the channel.
+            </summary>
+        </member>
+        <member name="M:MagicOnion.Client.IMagicOnionAwareGrpcChannel.GetAllManagedStreamingHubs">
+            <summary>
+            Gets all StreamingHubs that depends on the channel.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:MagicOnion.Client.IMagicOnionAwareGrpcChannel.CreateCallInvoker">
+            <summary>
+            Create a <see cref="T:Grpc.Core.CallInvoker"/> from the channel.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:MagicOnion.Client.MagicOnionClientFactoryProvider">
+            <summary>
+            Provides to get a MagicOnionClient factory of the specified service type.
+            </summary>
+        </member>
+        <member name="P:MagicOnion.Client.MagicOnionClientFactoryProvider.Default">
+            <summary>
+            Gets or set the MagicOnionClient factory provider to use by default.
+            </summary>
+        </member>
+        <member name="T:MagicOnion.Client.IMagicOnionClientFactoryProvider">
+            <summary>
+            Provides to get a MagicOnionClient factory of the specified service type.
+            </summary>
+        </member>
+        <member name="M:MagicOnion.Client.IMagicOnionClientFactoryProvider.TryGetFactory``1(MagicOnion.Client.MagicOnionClientFactoryDelegate{``0}@)">
+            <summary>
+            Gets the MagicOnionClient factory of the specified service type. A return value indicates whether a factory was found or not.
+            </summary>
+            <typeparam name="T">A MagicOnion service interface type.</typeparam>
+            <param name="factory">A MagicOnionClient factory of specified service type.</param>
+            <returns>The value indicates whether a factory was found or not.</returns>
+        </member>
+        <member name="T:MagicOnion.Client.DynamicMagicOnionClientFactoryProvider">
+            <summary>
+            Provides to get a MagicOnionClient factory of the specified service type. The provider is backed by DynamicMagicOnionClientBuilder.
+            </summary>
+        </member>
+        <member name="T:MagicOnion.Client.StreamingHubClientFactoryProvider">
+            <summary>
+            Provides to get a StreamingHubClient factory of the specified service type.
+            </summary>
+        </member>
+        <member name="P:MagicOnion.Client.StreamingHubClientFactoryProvider.Default">
+            <summary>
+            Gets or set the StreamingHubClient factory provider to use by default.
+            </summary>
+        </member>
+        <member name="T:MagicOnion.Client.IStreamingHubClientFactoryProvider">
+            <summary>
+            Provides to get a StreamingHubClient factory of the specified service type.
+            </summary>
+        </member>
+        <member name="M:MagicOnion.Client.IStreamingHubClientFactoryProvider.TryGetFactory``2(MagicOnion.Client.StreamingHubClientFactoryDelegate{``0,``1}@)">
+            <summary>
+            Gets the StreamingHubClient factory of the specified service type. A return value indicates whether a factory was found or not.
+            </summary>
+            <typeparam name="TStreamingHub">A MagicOnion StreamingHub interface type.</typeparam>
+            <typeparam name="TReceiver">A hub receiver interface type.</typeparam>
+            <param name="factory">A StreamingHubClient factory of specified service type.</param>
+            <returns>The value indicates whether a factory was found or not.</returns>
+        </member>
+    </members>
+</doc>

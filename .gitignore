@@ -105,3 +105,21 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Memento Mori Helper: proyecto de referencia (tool original) y arboles
+# decompilados del juego (Cpp2IL/ilspycmd), solo usados como consulta local.
+/Original/
+/Addons/
+
+# Credenciales de cuentas guardadas localmente por RepositorioDeCuentas: nunca
+# deben terminar en el repositorio.
+/Accounts/
+
+# ilspycmd (decompilador) instalado como paquete NuGet solo para investigar
+# el juego decompilado: no hace falta en tiempo de ejecucion de la herramienta.
+/Packages/ilspycmd.*/
+/Assets/Packages/ilspycmd.*/
+/Assets/Packages/ilspycmd.*.meta
+
+# Configuracion local de Claude Code (permisos de este equipo, no del proyecto).
+/.claude/
